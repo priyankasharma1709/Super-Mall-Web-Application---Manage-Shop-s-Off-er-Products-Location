@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mall - Home</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            position: relative;
+        }
+        
+        .products-rain-home {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .product-item-home {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: fallHome linear infinite;
+        }
+        
+        @keyframes fallHome {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(80px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Products Rain Animation -->
+    <div class="products-rain-home" id="productsRainHome"></div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Super Mall</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="pages/shops.html">Shops</a></li>
+                    <li><a href="pages/offers.html">Offers</a></li>
+                    <li><a href="pages/categories.html">Categories</a></li>
+                    <li><a href="pages/compare.html">Compare</a></li>
+                    <li><a href="pages/contact.html">Contact</a></li>
+                    <li><a href="pages/admin-dashboard.html" class="admin-btn">Dashboard</a></li>
+                    <li><a href="pages/admin-login.html" class="admin-btn">Admin Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Decorative Corner Shopping Cart -->
+    <div class="corner-cart">
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="cart-trail">
+            <span class="trail-dot"></span>
+            <span class="trail-dot"></span>
+            <span class="trail-dot"></span>
+        </div>
+    </div>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Super Mall</h1>
+                <p>Your Premier Shopping Destination - Connecting Communities with Quality Merchants</p>
+                <p style="font-size: 1rem; margin-top: 10px; opacity: 0.95;">Experience the future of retail where local businesses meet modern convenience. Discover hundreds of shops, exclusive offers, and unbeatable deals all under one virtual roof. Whether you're looking for fashion, electronics, home essentials, or dining options, Super Mall brings the entire shopping experience to your fingertips.</p>
+                <div class="hero-buttons">
+                    <a href="pages/shops.html" class="btn btn-primary">Browse Shops</a>
+                    <a href="pages/offers.html" class="btn btn-primary">View Offers</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Illustration Removed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics" style="padding: 60px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative; overflow: hidden;">
+        <!-- Decorative elements -->
+        <div style="position: absolute; top: 20px; left: 5%; font-size: 80px; opacity: 0.1;">🏬</div>
+        <div style="position: absolute; bottom: 20px; right: 5%; font-size: 80px; opacity: 0.1;">🎯</div>
+        
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center;">
+                <div class="stat-card" style="color: white; padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: transform 0.3s;">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🏪</div>
+                    <div style="font-size: 3rem; font-weight: bold; margin-bottom: 10px;" id="homeShopsCount">0</div>
+                    <div style="font-size: 1.2rem; opacity: 0.9;">Total Shops</div>
+                </div>
+                <div class="stat-card" style="color: white; padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: transform 0.3s;">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🎁</div>
+                    <div style="font-size: 3rem; font-weight: bold; margin-bottom: 10px;" id="homeOffersCount">0</div>
+                    <div style="font-size: 1.2rem; opacity: 0.9;">Active Offers</div>
+                </div>
+                <div class="stat-card" style="color: white; padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: transform 0.3s;">
+                    <div style="font-size: 50px; margin-bottom: 10px;">📦</div>
+                    <div style="font-size: 3rem; font-weight: bold; margin-bottom: 10px;" id="homeCategoriesCount">0</div>
+                    <div style="font-size: 1.2rem; opacity: 0.9;">Categories</div>
+                </div>
+                <div class="stat-card" style="color: white; padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: transform 0.3s;">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🏢</div>
+                    <div style="font-size: 3rem; font-weight: bold; margin-bottom: 10px;" id="homeFloorsCount">0</div>
+                    <div style="font-size: 1.2rem; opacity: 0.9;">Mall Floors</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section style="padding: 80px 0; background: linear-gradient(to right, #f8f9fa, #e9ecef);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 3.5rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; letter-spacing: -1px;">About Super Mall</h2>
+                <div style="width: 120px; height: 4px; background: linear-gradient(to right, #667eea, #764ba2); margin: 0 auto; border-radius: 2px;"></div>
+                <p style="margin-top: 20px; font-size: 1.2rem; color: #666; font-weight: 500; font-style: italic;">Discover Excellence in Every Corner</p>
+            </div>
+        </div>
+            
+        <!-- Image Slider -->
+        <div class="mall-slider" style="margin: 40px 0; position: relative; overflow: hidden; border-radius: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div class="slider-container" id="sliderContainer">
+                    <!-- Slide 1 -->
+                    <div class="slide active" style="display: block;">
+                        <div style="position: relative;">
+                            <div style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1920&h=600&fit=crop') center/cover; height: 600px; display: flex; align-items: center; justify-content: center;">
+                            </div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 60px 50px 30px; color: white;">
+                                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">Modern Shopping Experience</h3>
+                                <p style="font-size: 1.3rem; line-height: 1.8;">Experience the future of retail in our state-of-the-art shopping center featuring world-class amenities and contemporary design.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="slide" style="display: none;">
+                        <div style="position: relative;">
+                            <div style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=600&fit=crop') center/cover; height: 600px; display: flex; align-items: center; justify-content: center;">
+                            </div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 60px 50px 30px; color: white;">
+                                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">Premium Brand Collections</h3>
+                                <p style="font-size: 1.3rem; line-height: 1.8;">Discover hundreds of premium brands and local boutiques offering fashion, electronics, home decor, and more under one roof.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="slide" style="display: none;">
+                        <div style="position: relative;">
+                            <div style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&h=600&fit=crop') center/cover; height: 600px; display: flex; align-items: center; justify-content: center;">
+                                <div style="display: flex; gap: 40px; align-items: center; justify-content: center;">
+                                    <i class="fas fa-pizza-slice" style="font-size: 60px; color: rgba(255,255,255,0.9);"></i>
+                                    <i class="fas fa-hamburger" style="font-size: 60px; color: rgba(255,255,255,0.9);"></i>
+                                    <i class="fas fa-ice-cream" style="font-size: 60px; color: rgba(255,255,255,0.9);"></i>
+                                    <i class="fas fa-coffee" style="font-size: 60px; color: rgba(255,255,255,0.9);"></i>
+                                </div>
+                            </div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 60px 50px 30px; color: white;">
+                                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">Gourmet Dining & Food Court</h3>
+                                <p style="font-size: 1.3rem; line-height: 1.8;">Enjoy diverse culinary experiences from international cuisines to local favorites in our expansive food court and fine dining restaurants.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="slide" style="display: none;">
+                        <div style="position: relative;">
+                            <div style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=1920&h=600&fit=crop') center/cover; height: 600px; display: flex; align-items: center; justify-content: center;">
+                            </div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 60px 50px 30px; color: white;">
+                                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">Exclusive Offers & Deals</h3>
+                                <p style="font-size: 1.3rem; line-height: 1.8;">Take advantage of seasonal sales, promotional events, and exclusive discounts throughout the year at participating stores.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="slide" style="display: none;">
+                        <div style="position: relative;">
+                            <div style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=600&fit=crop') center/cover; height: 600px; display: flex; align-items: center; justify-content: center;">
+                                <div style="display: flex; gap: 40px; align-items: center; justify-content: center;">
+                                    <i class="fas fa-child" style="font-size: 60px; color: rgba(255,255,255,0.95);"></i>
+                                    <i class="fas fa-users" style="font-size: 60px; color: rgba(255,255,255,0.95);"></i>
+                                    <i class="fas fa-heart" style="font-size: 60px; color: rgba(255,255,255,0.95);"></i>
+                                    <i class="fas fa-gamepad" style="font-size: 60px; color: rgba(255,255,255,0.95);"></i>
+                                </div>
+                            </div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 60px 50px 30px; color: white;">
+                                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">Family-Friendly Environment</h3>
+                                <p style="font-size: 1.3rem; line-height: 1.8;">A safe, welcoming space for families with entertainment zones, play areas, and comfortable lounges for a complete day out.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button onclick="changeSlide(-1)" style="position: absolute; top: 50%; left: 20px; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); transition: all 0.3s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='rgba(255,255,255,0.9)'">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="changeSlide(1)" style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); transition: all 0.3s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='rgba(255,255,255,0.9)'">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Dots Navigation -->
+                <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px;">
+                    <span class="dot" onclick="currentSlide(0)" style="width: 12px; height: 12px; background: white; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></span>
+                    <span class="dot" onclick="currentSlide(1)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></span>
+                    <span class="dot" onclick="currentSlide(2)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></span>
+                    <span class="dot" onclick="currentSlide(3)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></span>
+                    <span class="dot" onclick="currentSlide(4)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"></span>
+                </div>
+            </div>
+            
+        <!-- About Text -->
+        <div class="container">
+            <div style="margin: 40px 0; text-align: center; padding: 0 20px;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 30px;">
+                    Super Mall is more than just a shopping center - it's a vibrant ecosystem that brings together merchants, customers, and communities. Established with the vision of revolutionizing retail experiences, we provide a seamless platform where businesses can showcase their products and customers can discover amazing deals.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 30px;">
+                    Our state-of-the-art facility features multiple floors dedicated to different shopping categories, from fashion and electronics to home decor and gourmet dining. With advanced navigation tools, personalized recommendations, and exclusive promotional offers, we make shopping convenient, enjoyable, and rewarding.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+                    We believe in empowering local businesses while giving customers access to competitive prices, quality products, and exceptional service. Join thousands of satisfied shoppers who have made Super Mall their preferred shopping destination.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentSlideIndex = 0;
+        let autoSlideInterval;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (index >= slides.length) currentSlideIndex = 0;
+            if (index < 0) currentSlideIndex = slides.length - 1;
+            
+            slides.forEach((slide, i) => {
+                slide.style.display = i === currentSlideIndex ? 'block' : 'none';
+            });
+            
+            dots.forEach((dot, i) => {
+                dot.style.background = i === currentSlideIndex ? 'white' : 'rgba(255,255,255,0.5)';
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            showSlide(currentSlideIndex);
+            resetAutoSlide();
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+            resetAutoSlide();
+        }
+
+        function autoSlide() {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(autoSlide, 5000);
+        }
+
+        // Start auto-sliding
+        autoSlideInterval = setInterval(autoSlide, 5000);
+        
+        // Initialize first slide
+        showSlide(0);
+    </script>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Super Mall?</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem; color: #666;">
+                Discover what makes Super Mall the ultimate shopping destination for smart shoppers and successful merchants
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Multiple Shops</h3>
+                    <p>Explore hundreds of verified shops and trusted merchants all in one convenient location. From boutique stores to major brands, find everything you need without traveling between different locations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Best Offers</h3>
+                    <p>Access exclusive deals and seasonal discounts on thousands of products. Our merchants regularly update promotional offers, ensuring you always get the best value for your money.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Compare Products</h3>
+                    <p>Make informed purchasing decisions with our advanced comparison tool. View features, prices, and specifications side-by-side across multiple shops to find the perfect product at the best price.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Smart Navigation</h3>
+                    <p>Find shops effortlessly with our floor-by-floor directory system. Our intelligent location-based navigation helps you discover stores based on categories, floors, and your shopping preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Advanced Search</h3>
+                    <p>Quickly find exactly what you're looking for with powerful search and filtering options. Search by shop name, product category, price range, location, and more to streamline your shopping experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Trusted Platform</h3>
+                    <p>Shop with confidence knowing that all our merchants are verified and vetted. We maintain strict quality standards to ensure you receive authentic products and reliable service every time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access Super Mall from any device - desktop, tablet, or smartphone. Our responsive design ensures a seamless shopping experience whether you're at home or on the go.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Access</h3>
+                    <p>Browse shops, discover offers, and plan your shopping anytime, anywhere. Our platform is always available, giving you the flexibility to shop at your convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section style="padding: 80px 0; background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Shopping Mall Benefits</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-dollar-sign"></i> Save Money</h3>
+                    <p style="line-height: 1.6; color: #666;">Compare prices across multiple vendors instantly and take advantage of exclusive mall-wide promotions and seasonal sales events. Our platform helps you make cost-effective decisions.</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-users"></i> Support Local Business</h3>
+                    <p style="line-height: 1.6; color: #666;">Empower local entrepreneurs and small businesses by shopping at Super Mall. Your purchases directly support community growth and economic development in your area.</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-heart"></i> Diverse Selection</h3>
+                    <p style="line-height: 1.6; color: #666;">From fashion and electronics to home goods and specialty items, discover an unparalleled variety of products and services tailored to meet every need and preference.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Experience Section -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">The Complete Shopping Experience</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 30px; opacity: 0.95;">
+                    At Super Mall, we've reimagined the traditional shopping experience for the digital age. Our comprehensive platform combines the convenience of online browsing with the trust and variety of physical retail.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9;">
+                    Whether you're searching for the latest fashion trends, cutting-edge electronics, home furnishings, or everyday essentials, our curated selection of merchants ensures you'll find exactly what you need. With real-time inventory updates, detailed product information, and customer reviews, shopping has never been easier or more transparent.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links">
+        <div class="container">
+            <h2 class="section-title">Start Your Shopping Journey</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; font-size: 1.1rem; color: #666;">
+                Navigate through our organized sections to discover shops, explore categories, compare products, and find unbeatable deals
+            </p>
+            <div class="links-grid">
+                <a href="pages/shops.html" class="link-card">
+                    <i class="fas fa-list"></i>
+                    <h3>All Shops</h3>
+                    <p>Browse our complete directory of verified merchants, featuring detailed profiles, product catalogs, and customer ratings</p>
+                </a>
+                <a href="pages/categories.html" class="link-card">
+                    <i class="fas fa-th-large"></i>
+                    <h3>Categories</h3>
+                    <p>Shop by category including Fashion, Electronics, Home & Garden, Food & Dining, Beauty, Sports, and more</p>
+                </a>
+                <a href="pages/floors.html" class="link-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Floor Directory</h3>
+                    <p>Navigate through our multi-level mall with an interactive floor guide showing shop locations and amenities</p>
+                </a>
+                <a href="pages/compare.html" class="link-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Compare Products</h3>
+                    <p>Use our intelligent comparison tool to evaluate products, prices, and features across different shops instantly</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section style="padding: 80px 0; background: linear-gradient(to right, #f8f9fa, #e9ecef); text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: #333;">Ready to Transform Your Shopping Experience?</h2>
+            <p style="font-size: 1.2rem; color: #666; max-width: 700px; margin: 0 auto 30px; line-height: 1.6;">
+                Join thousands of satisfied shoppers who have discovered the convenience, variety, and savings that Super Mall offers. Start exploring today and experience the future of retail.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="pages/shops.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">Start Shopping Now</a>
+                <a href="pages/offers.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">View Current Offers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Super Mall</h3>
+                    <p>Your premier shopping destination connecting local businesses with savvy shoppers. Experience unparalleled convenience, variety, and value in one comprehensive platform.</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">Empowering communities through innovative retail solutions since 2024.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="pages/shops.html">All Shops</a></li>
+                        <li><a href="pages/offers.html">Current Offers</a></li>
+                        <li><a href="pages/categories.html">Shop by Category</a></li>
+                        <li><a href="pages/floors.html">Floor Directory</a></li>
+                        <li><a href="pages/compare.html">Compare Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>For Merchants</h4>
+                    <ul>
+                        <li><a href="pages/admin-login.html">Admin Login</a></li>
+                        <li><a href="pages/admin-register.html">Register Your Shop</a></li>
+                        <li><a href="pages/admin-dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Info</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.6;">
+                        <i class="fas fa-map-marker-alt"></i> Multi-Level Shopping Complex<br>
+                        <i class="fas fa-envelope"></i> vcare@gmail.com<br>
+                        <i class="fas fa-phone"></i> 91+ 7500379873
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 30px; padding-top: 20px; text-align: center;">
+                <p style="font-size: 0.9rem;">&copy; 2026 Super Mall. All rights reserved. | Revolutionizing retail experiences for modern shoppers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Scripts (Modular SDK v12.7.0) -->
+    <script type="module" src="assets/js/firebase-config.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/home.js"></script>
+
+    <script>
+        // Products Rain Animation for Home Page
+        const productsRainHome = document.getElementById('productsRainHome');
+        const productIcons = [
+            'fa-shopping-bag', 'fa-shirt', 'fa-mobile-alt', 'fa-laptop', 
+            'fa-headphones', 'fa-shoe-prints', 'fa-watch', 'fa-gift',
+            'fa-shopping-cart', 'fa-tshirt', 'fa-glasses', 'fa-camera',
+            'fa-gamepad', 'fa-book', 'fa-coffee', 'fa-pizza-slice',
+            'fa-ice-cream', 'fa-gem', 'fa-crown', 'fa-ring',
+            'fa-basketball-ball', 'fa-dumbbell', 'fa-bicycle', 'fa-car',
+            'fa-couch', 'fa-tv', 'fa-blender', 'fa-utensils'
+        ];
+        
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe'];
+        
+        function createProductItemHome() {
+            const item = document.createElement('i');
+            const randomIcon = productIcons[Math.floor(Math.random() * productIcons.length)];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            item.className = `fas ${randomIcon} product-item-home`;
+            item.style.left = Math.random() * 100 + '%';
+            item.style.color = randomColor;
+            item.style.animationDuration = (Math.random() * 6 + 10) + 's';
+            item.style.animationDelay = Math.random() * 5 + 's';
+            item.style.fontSize = (Math.random() * 1 + 1.5) + 'rem';
+            
+            productsRainHome.appendChild(item);
+            
+            setTimeout(() => {
+                item.remove();
+            }, (parseFloat(item.style.animationDuration) + parseFloat(item.style.animationDelay)) * 1000);
+        }
+        
+        // Create initial products
+        for (let i = 0; i < 25; i++) {
+            setTimeout(() => createProductItemHome(), i * 150);
+        }
+        
+        // Continuously create new products
+        setInterval(createProductItemHome, 1000);
+    </script>
+
+</body>
+</html>

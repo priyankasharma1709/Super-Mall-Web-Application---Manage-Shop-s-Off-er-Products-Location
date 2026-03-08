@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration - Super Mall</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .products-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .product-item {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+        
+        .auth-container {
+            position: relative;
+            z-index: 10;
+            background: transparent !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Products Rain Animation -->
+    <div class="products-rain" id="productsRain"></div>
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Admin Registration</h1>
+                <p>Create a new admin account</p>
+            </div>
+            
+            <div class="alert alert-danger" id="errorAlert"></div>
+            <div class="alert alert-success" id="successAlert"></div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="fullName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        class="form-control" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-control" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-control" 
+                        placeholder="Enter your password (min. 6 characters)"
+                        required
+                        minlength="6"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-control" 
+                        placeholder="Confirm your password"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="secretKey">
+                        <i class="fas fa-key"></i> Admin Secret Key
+                    </label>
+                    <input 
+                        type="password" 
+                        id="secretKey" 
+                        class="form-control" 
+                        placeholder="Enter admin secret key"
+                        required
+                    >
+                    <small class="form-text">Contact your system administrator for the secret key</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="admin-login.html">Login here</a></p>
+                <a href="../index.html">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products Rain Animation
+        const productsRain = document.getElementById('productsRain');
+        const productIcons = [
+            'fa-shopping-bag', 'fa-shirt', 'fa-mobile-alt', 'fa-laptop', 
+            'fa-headphones', 'fa-shoe-prints', 'fa-watch', 'fa-gift',
+            'fa-shopping-cart', 'fa-tshirt', 'fa-glasses', 'fa-camera',
+            'fa-gamepad', 'fa-book', 'fa-coffee', 'fa-pizza-slice',
+            'fa-ice-cream', 'fa-gem', 'fa-crown', 'fa-ring',
+            'fa-basketball-ball', 'fa-dumbbell', 'fa-bicycle', 'fa-car',
+            'fa-couch', 'fa-tv', 'fa-blender', 'fa-utensils'
+        ];
+        
+        const colors = ['#ffffff', '#ffeb3b', '#ff9800', '#f44336', '#e91e63', '#9c27b0', '#00bcd4', '#4caf50'];
+        
+        function createProductItem() {
+            const item = document.createElement('i');
+            const randomIcon = productIcons[Math.floor(Math.random() * productIcons.length)];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            item.className = `fas ${randomIcon} product-item`;
+            item.style.left = Math.random() * 100 + '%';
+            item.style.color = randomColor;
+            item.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            item.style.animationDelay = Math.random() * 3 + 's';
+            item.style.fontSize = (Math.random() * 1.5 + 2) + 'rem';
+            
+            productsRain.appendChild(item);
+            
+            // Remove item after animation completes
+            setTimeout(() => {
+                item.remove();
+            }, (parseFloat(item.style.animationDuration) + parseFloat(item.style.animationDelay)) * 1000);
+        }
+        
+        // Create initial products
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => createProductItem(), i * 100);
+        }
+        
+        // Continuously create new products
+        setInterval(createProductItem, 600);
+    </script>
+
+    <script type="module" src="../assets/js/firebase-config.js"></script>
+    <script type="module" src="../assets/js/logger.js"></script>
+    <script type="module" src="../assets/js/auth.js"></script>
+</body>
+</html>

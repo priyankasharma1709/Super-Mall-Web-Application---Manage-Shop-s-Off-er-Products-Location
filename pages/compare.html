@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Shops - Super Mall</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Super Mall</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="shops.html">Shops</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="compare.html" class="active">Compare</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-login.html" class="admin-btn">Admin Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header-section">
+        <div class="container">
+            <h1>Compare Shops</h1>
+            <p>Compare up to 3 shops side by side</p>
+        </div>
+    </section>
+
+    <!-- Compare Section -->
+    <section class="content-section">
+        <div class="container">
+            <div id="compareContainer" class="compare-container">
+                <!-- Compare slots will be dynamically generated -->
+            </div>
+
+            <div id="comparisonTable" style="display: none;">
+                <h2 style="margin-bottom: 2rem;">Comparison Results</h2>
+                <div class="compare-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th id="shop1Header"></th>
+                                <th id="shop2Header"></th>
+                                <th id="shop3Header"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-danger" onclick="window.clearComparison()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <a href="shops.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add More Shops
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Super Mall</h3>
+                    <p>Your one-stop destination for local shopping</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shops.html">Shops</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Admin</h4>
+                    <ul>
+                        <li><a href="admin-login.html">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Super Mall. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="../assets/js/firebase-config.js"></script>
+    <script type="module" src="../assets/js/logger.js"></script>
+    <script type="module" src="../assets/js/compare.js"></script>
+</body>
+</html>
